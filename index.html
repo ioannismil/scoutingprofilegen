@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Scouting Profile Generator (Landscape)</title>
+    <style>
+        html, body{
+            width: 100%;
+            height: 100%;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #555555;
+            min-height: 100vh;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+            font-size: 2.2em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .main-wrapper {
+            display: grid;
+            grid-template-columns: 450px 1fr;
+            gap: 20px;
+        }
+        .form-section {
+            background: white;
+            padding: 24px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .form-section h2 {
+            margin-bottom: 12px;
+            color: #4e4187;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 7px;
+        }
+        .form-group {
+            margin-bottom: 17px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #555;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .checkbox-group {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 8px 15px;
+        align-items: center;
+        }
+
+        .checkbox-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        }
+        .checkbox-item input[type="checkbox"] {
+        margin: 0;
+        width: 18px;
+        height: 18px;
+        }
+        .generate-btn,
+        .download-btn {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 18px;
+            transition: background 0.2s;
+        }
+        .download-btn {
+            background: #28a745;
+        }
+        .download-btn:hover {
+            background: #218838;
+        }
+        /* Profile layout for landscape */
+        #scouting-profile {
+            width: 1000px;
+            min-height: 560px;
+            background: linear-gradient(135deg, #b8c1f5 0%, #a8e6cf 100%);
+            border-radius: 15px;
+            padding: 26px;
+            display: grid;
+            grid-template-columns: 340px 1fr 260px;
+            gap: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.23);
+        }
+        .profile-header {
+            background: white;
+            border: 2px solid #333;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .player-image-container {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: white;
+            border: 3px solid #667eea;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .player-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .player-placeholder {
+            font-size: 62px;
+            color: #ddd;
+        }
+        .player-info {
+            text-align: center;
+        }
+        .player-info h3 {
+            font-size: 1.2em;
+            margin-bottom: 9px;
+            text-decoration: underline;
+            color: #333;
+        }
+        .player-info p {
+            margin: 2px 0;
+            font-size: 13px;
+            color: #555;
+        }
+        .scouting-overview {
+            background: white;
+            border: 2px solid #333;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 7px;
+        }
+        .scouting-overview h2 {
+            text-align: center;
+            text-decoration: underline;
+            font-size: 1.3em;
+            margin-bottom: 8px;
+        }
+        .description-section h3 {
+            text-align: center;
+            margin-bottom: 7px;
+            font-size: 1em;
+            text-decoration: underline;
+        }
+        .description-text {
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+        .strengths-weaknesses {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+            margin-bottom: 12px;
+        }
+        .strength-box, .weakness-box {
+            background: #f9f9f9;
+            border: 2px solid #333;
+            border-radius: 10px;
+            padding: 12px 10px;
+        }
+        .strength-box h3, .weakness-box h3 {
+            text-align: center;
+            font-size: 1em;
+            margin-bottom: 6px;
+        }
+        .strength-box h3 { color: #28a745; }
+        .weakness-box h3 { color: #dc3545; }
+        .strength-icon {
+            background: #28a745;
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            display: inline-block;
+            width: 16px; height: 16px;
+            text-align: center;
+            margin-right: 2px;
+            font-size: 14px;
+        }
+        .weakness-icon {
+            background: #dc3545;
+            color: white;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+            width: 16px; height: 16px;
+            text-align: center;
+            margin-right: 2px;
+            font-size: 14px;
+        }
+        .strength-list, .weakness-list {
+            padding-left: 10px;
+        }
+        .strength-list li, .weakness-list li {
+            font-size: 12px;
+        }
+        .conclusion-box {
+            background: #f9f9f9;
+            border: 2px solid #333;
+            border-radius: 10px;
+            padding: 10px 11px;
+            margin-top: 9px;
+        }
+        .conclusion-box h3 {
+            text-align: center;
+            font-size: 1em;
+            margin-bottom: 6px;
+            text-decoration: underline;
+        }
+        .conclusion-text {
+            font-size: 13px;
+            text-align: center;
+            line-height: 1.5;
+        }
+        .potential-ratings {
+            margin-top: 7px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 13px;
+        }
+        /* Heatmap section */
+        .heatmap-box {
+            background: white;
+            border: 2px solid #333;
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+            height: auto;
+        }
+        
+        .heatmap-title {
+            font-weight: bold;
+            font-size: 1.1em;
+            text-decoration: underline;
+            margin-bottom: 7px;
+        }
+        .heatmap-image-container {
+            width: 150px;
+            height: 100px;
+            background: #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+        .heatmap-image-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .heatmap-placeholder {
+            color: #bbb;
+            font-size: 45px;
+        }
+        .heatmap-image-container,
+        .career-image-container {
+            width: 100%;
+            min-height: 80px;
+            max-width: 265px;
+            height: auto;
+            background: #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+        .heatmap-image-container img,
+        .career-image-container img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+        :root {
+        --bg: #dadada;
+        --accent: #667eea;
+        --header: #333333;
+        --box: #ffffff;
+        --strength: #28a745;
+        --weakness: #dc3545;
+        }
+        #scouting-profile,
+        #scouting-profile * {
+            color: var(--header);
+        }
+        #scouting-profile{
+            background: var(--bg);
+        }
+        .profile-header, .scouting-overview, .heatmap-box, .strength-box, .weakness-box, .conclusion-box {
+            background: var(--box);
+        }
+        .profile-header h3, .player-info p, .scouting-overview h2, .heatmap-title {
+            color: var(--header);
+        }
+        .strength-icon { background: var(--strength); }
+        .weakness-icon { background: var(--weakness); }
+        .accordion-header {
+            background: var(--accent);
+            color: white;
+            cursor: pointer;
+            padding: 12px;
+            font-weight: bold;
+            border: none;
+            width: 100%;
+            text-align: left;
+            border-radius: 6px;
+            margin-top: 8px;
+            transition: background 0.3s;
+            }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding-left: 10px;
+        }
+        .accordion-content.expanded {
+            max-height: 5000px; /* Large enough for content */
+            overflow: visible;
+            padding: 15px 10px;
+        }
+    
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Football Scouting Profile Generator</h1>
+        <div class="main-wrapper">
+            <!-- Form Section -->
+            <div class="form-section">
+                <h2>Customize Colors</h2>
+                <div class="accordion">
+                    <button class="accordion-header" type="button">Customize Colors</button>
+                    <div class="accordion-content">
+                    <div class="form-row">
+                    <div class="form-group">
+                        <label for="colorBg">Background</label>
+                        <input type="color" id="colorBg" value="#b8f5d9">
+                    </div>
+                    </div>
+                    <div class="form-row">
+                    <div class="form-group">
+                        <label for="colorHeader">Header/Text</label>
+                        <input type="color" id="colorHeader" value="#333333">
+                    </div>
+                    <div class="form-group">
+                        <label for="colorBox">Box Background</label>
+                        <input type="color" id="colorBox" value="#ffffff">
+                    </div>
+                    </div>
+                    <div class="form-row">
+                    <div class="form-group">
+                        <label for="colorStrength">Strength Icon</label>
+                        <input type="color" id="colorStrength" value="#28a745">
+                    </div>
+                    <div class="form-group">
+                        <label for="colorWeakness">Weakness Icon</label>
+                        <input type="color" id="colorWeakness" value="#dc3545">
+                    </div>
+                    </div>
+                    </div>
+                    </div>
+                <h2>Player Information</h2>
+                <div class="accordion">
+                    <button class="accordion-header" type="button">Player Information</button>
+                    <div class="accordion-content">
+                <form id="scoutingForm">
+                    <div class="form-group">
+                        <label for="playerName">Player Name *</label>
+                        <input type="text" id="playerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="playerImage">Player Photo</label>
+                        <div class="file-input-wrapper">
+                            <label for="playerImage" class="file-input-label">Choose Image</label>
+                            <input type="file" id="playerImage" accept="image/*">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="team">Current Team *</label>
+                            <input type="text" id="team" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dob">Date of Birth *</label>
+                            <input type="date" id="dob" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nationality">Nationality *</label>
+                            <input type="text" id="nationality" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="foot">Preferred Foot *</label>
+                            <select id="foot" required>
+                                <option value="">Select...</option>
+                                <option value="Right">Right</option>
+                                <option value="Left">Left</option>
+                                <option value="Both">Both</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="position">Position(s) *</label>
+                        <input type="text" id="position" placeholder="e.g., CM, DM" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="agent">Agent</label>
+                        <input type="text" id="agent">
+                    </div>
+                    <div class="form-group">
+                        <label for="transfermarkt">Transfermarkt URL</label>
+                        <input type="url" id="transfermarkt" placeholder="https://...">
+                    </div>
+                    <div class="form-group">
+                        <label for="socialMedia">Social Media</label>
+                        <input type="url" id="socialMedia" placeholder="https://...">
+                    </div>
+                      </div>
+                    </div>
+                    <h2 style="margin-top:18px;">Scouting Overview</h2>
+                    <div class="accordion">
+                        <button class="accordion-header" type="button">Heatmap & Player's Career</button>
+                        <div class="accordion-content">
+                    <div class="form-group">
+                        <label for="heatmapUpload">Heatmap Image</label>
+                        <div class="file-input-wrapper">
+                            <label for="heatmapUpload" class="file-input-label">Upload Heatmap</label>
+                            <input type="file" id="heatmapUpload" accept="image/*">
+                        </div>
+                        <small style="color: #666;">Optional - Upload player's heatmap from Sofascore/other sources</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="careerUpload">Career Image</label>
+                        <div class="file-input-wrapper">
+                            <label for="careerUpload" class="file-input-label">Upload Career Image</label>
+                            <input type="file" id="careerUpload" accept="image/*">
+                        </div>
+                        <small style="color: #666;">Optional – upload player's career stats</small>
+                    </div>
+                    </div>
+                    </div>
+                    <div class="accordion">
+                        <button class="accordion-header" type="button">Scouting Overview</button>
+                        <div class="accordion-content">
+                    <div class="form-group">
+                        <label for="description">Player Description *</label>
+                        <textarea id="description" rows="5" required placeholder="Describe the player's playing style, technical abilities, and characteristics..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Strengths *</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item"><input type="checkbox" name="strength" value="Stamina"> Stamina</div>
+                            <div class="checkbox-item"><input type="checkbox" name="strength" value="Pace"> Pace</div>
+                            <div class="checkbox-item"><input type="checkbox" name="strength" value="Agility"> Agility</div>
+                            <div class="checkbox-item"><input type="checkbox" name="strength" value="Anticipation"> Anticipation</div>
+                            <div class="checkbox-item"><input type="checkbox" name="strength" value="Ball Carrying"> Ball Carrying</div>
+                            <div class="checkbox-item"><input type="checkbox" name="strength" value="First Touch"> First Touch</div>
+                            <div class="checkbox-item"><input type="checkbox" name="strength" value="Scanning"> Scanning</div>
+                            <div class="checkbox-item"><input type="checkbox" name="strength" value="Control in tight spaces"> Control in tight spaces</div>
+                            <div class="checkbox-item"><input type="checkbox" name="strength" value="Vision"> Vision</div>
+                            <div class="checkbox-item"><input type="checkbox" name="strength" value="Ball control"> Ball control</div>
+                            <div class="checkbox-item"><input type="checkbox" name="strength" value="Confidence"> Confidence</div>
+                            <div class="checkbox-item"><input type="checkbox" name="strength" value="Composure"> Composure</div>
+                            <div class="checkbox-item"><input type="checkbox" name="strength" value="Mobility"> Mobility</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Weaknesses *</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item"><input type="checkbox" name="weakness" value="Aerial Duels"> Aerial Duels</div>
+                            <div class="checkbox-item"><input type="checkbox" name="weakness" value="Improvement of his weak foot"> Improvement of weak foot</div>
+                            <div class="checkbox-item"><input type="checkbox" name="weakness" value="Headers"> Headers</div>
+                            <div class="checkbox-item"><input type="checkbox" name="weakness" value="Physical Strength"> Physical Strength</div>
+                            <div class="checkbox-item"><input type="checkbox" name="weakness" value="Shooting"> Shooting</div>
+                            <div class="checkbox-item"><input type="checkbox" name="weakness" value="Defensive positioning"> Defensive positioning</div>
+                            <div class="checkbox-item"><input type="checkbox" name="weakness" value="Consistency"> Consistency</div>
+                        </div>
+                    </div>
+                    <h2 style="margin-top:18px;">Conclusion</h2>
+                    <div class="form-group">
+                        <label for="conclusion">Summary & Recommendation *</label>
+                        <textarea id="conclusion" rows="4" required placeholder="Provide your overall assessment, current status, and future potential..."></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="currentPotential">Current Potential *</label>
+                            <select id="currentPotential" required>
+                                <option value="">Select...</option>
+                                <option value="C">C</option>
+                                <option value="C+">C+</option>
+                                <option value="B-">B-</option>
+                                <option value="B">B</option>
+                                <option value="B+">B+</option>
+                                <option value="A-">A-</option>
+                                <option value="A">A</option>
+                                <option value="A+">A+</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="futurePotential">Future Potential *</label>
+                            <select id="futurePotential" required>
+                                <option value="">Select...</option>
+                                <option value="C">C</option>
+                                <option value="C+">C+</option>
+                                <option value="B-">B-</option>
+                                <option value="B">B</option>
+                                <option value="B+">B+</option>
+                                <option value="A-">A-</option>
+                                <option value="A">A</option>
+                                <option value="A+">A+</option>
+                            </select>
+                        </div>
+                    </div>
+                      </div>
+</div>
+                    <button type="submit" class="generate-btn">Generate Scouting Profile</button>
+                </form>
+            </div>
+            <!-- Landscape Profile Preview Section -->
+            <div>
+                <div id="scouting-profile">
+                    <!-- Column 1: Basic Info -->
+                    <div>
+                        <div class="profile-header">
+                            <div class="player-image-container" id="imagePreview">
+                                <span class="player-placeholder">👤</span>
+                            </div>
+                            <div class="player-info">
+                                <h3 id="previewName">Name: Player Name</h3>
+                                <p><strong>Team:</strong> <span id="previewTeam">Team Name</span></p>
+                                <p><strong>DoB:</strong> <span id="previewDob">DD/MM/YYYY (Age)</span></p>
+                                <p><strong>Nationality:</strong> <span id="previewNationality">Nationality</span></p>
+                                <p><strong>Foot:</strong> <span id="previewFoot">Preferred Foot</span></p>
+                                <p><strong>Position:</strong> <span id="previewPosition">Position</span></p>
+                                <p><strong>Agent:</strong> <span id="previewAgent">Agent Name</span></p>
+                                <!-- Add these fields under player info in the preview section: -->
+                                <p><strong>Transfermarkt:</strong> <span id="previewTransfermarkt">No URL</span></p>
+                                <p><strong>Social Media:</strong> <span id="previewSocialMedia">No URL</span></p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Column 2: Scouting Overview & Conclusion -->
+                    <div>
+                        <div class="scouting-overview">
+                            <h2>Scouting Overview</h2>
+                            <div class="description-section">
+                                <h3>Description:</h3>
+                                <p class="description-text" id="previewDescription">
+                                    Player description will appear here...
+                                </p>
+                            </div>
+                            <div class="strengths-weaknesses">
+                                <div class="strength-box">
+                                    <h3><span class="strength-icon">✓</span> Strengths:</h3>
+                                    <ul class="strength-list" id="previewStrengths">
+                                        <li>• Select strengths from form</li>
+                                    </ul>
+                                </div>
+                                <div class="weakness-box">
+                                    <h3><span class="weakness-icon">!</span> Weaknesses:</h3>
+                                    <ul class="weakness-list" id="previewWeaknesses">
+                                        <li>• Select weaknesses from form</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="conclusion-box">
+                                <h3>CONCLUSION</h3>
+                                <p class="conclusion-text" id="previewConclusion">
+                                    Conclusion and recommendations will appear here...
+                                </p>
+                                <div class="potential-ratings">
+                                    <p>Current Potential: <span id="previewCurrentPotential">-</span></p>
+                                    <p>Future Potential: <span id="previewFuturePotential">-</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Column 3: Heatmap section -->
+                    <div class="heatmap-box">
+                        <div class="heatmap-title">Player Heatmap</div>
+                        <div class="heatmap-image-container" id="heatmapPreview">
+                            <span class="heatmap-placeholder">🗺️</span>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <div class="heatmap-title">Player's Career</div>
+                            <div class="heatmap-image-container" id="careerPreview">
+                                <span class="heatmap-placeholder">📊</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="downloadProfileLandscape()" class="download-btn">Download Image</button>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        function updateColors() {
+        document.documentElement.style.setProperty('--bg', document.getElementById('colorBg').value);
+        document.documentElement.style.setProperty('--header', document.getElementById('colorHeader').value);
+        document.documentElement.style.setProperty('--box', document.getElementById('colorBox').value);
+        document.documentElement.style.setProperty('--strength', document.getElementById('colorStrength').value);
+        document.documentElement.style.setProperty('--weakness', document.getElementById('colorWeakness').value);
+        }
+        document.getElementById('colorBg').addEventListener('input', updateColors);
+        document.getElementById('colorHeader').addEventListener('input', updateColors);
+        document.getElementById('colorBox').addEventListener('input', updateColors);
+        document.getElementById('colorStrength').addEventListener('input', updateColors);
+        document.getElementById('colorWeakness').addEventListener('input', updateColors);
+
+        function calculateAge(dob) {
+            const birthDate = new Date(dob);
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            return age;
+        }
+        function formatDate(dateString) {
+            if (!dateString) return "DD/MM/YYYY";
+            const date = new Date(dateString);
+            const day = String(date.getDate()).padStart(2, '0');
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const year = date.getFullYear();
+            return `${day}/${month}/${year}`;
+        }
+        document.getElementById('playerImage').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('imagePreview').innerHTML = `<img src="${event.target.result}" alt="Player">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        document.getElementById('heatmapUpload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('heatmapPreview').innerHTML = `<img src="${event.target.result}" alt="Heatmap">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        document.getElementById('careerUpload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('careerPreview').innerHTML = `<img src="${event.target.result}" alt="Career">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        document.getElementById('playerName').addEventListener('input', function(e) {
+            document.getElementById('previewName').textContent = `Name: ${e.target.value || 'Player Name'}`;
+        });
+        document.getElementById('team').addEventListener('input', function(e) {
+            document.getElementById('previewTeam').textContent = e.target.value || 'Team Name';
+        });
+        document.getElementById('dob').addEventListener('change', function(e) {
+            if (e.target.value) {
+                const age = calculateAge(e.target.value);
+                const formatted = formatDate(e.target.value);
+                document.getElementById('previewDob').textContent = `${formatted} (${age})`;
+            }
+        });
+        document.getElementById('nationality').addEventListener('input', function(e) {
+            document.getElementById('previewNationality').textContent = e.target.value || 'Nationality';
+        });
+        document.getElementById('foot').addEventListener('change', function(e) {
+            document.getElementById('previewFoot').textContent = e.target.value || 'Preferred Foot';
+        });
+        document.getElementById('position').addEventListener('input', function(e) {
+            document.getElementById('previewPosition').textContent = e.target.value || 'Position';
+        });
+        document.getElementById('agent').addEventListener('input', function(e) {
+            document.getElementById('previewAgent').textContent = e.target.value || 'Agent Name';
+        });
+        document.getElementById('description').addEventListener('input', function(e) {
+            document.getElementById('previewDescription').textContent = e.target.value || 'Player description will appear here...';
+        });
+        document.getElementById('conclusion').addEventListener('input', function(e) {
+            document.getElementById('previewConclusion').textContent = e.target.value || 'Conclusion and recommendations will appear here...';
+        });
+        document.getElementById('currentPotential').addEventListener('change', function(e) {
+            document.getElementById('previewCurrentPotential').textContent = e.target.value || '-';
+        });
+        document.getElementById('futurePotential').addEventListener('change', function(e) {
+            document.getElementById('previewFuturePotential').textContent = e.target.value || '-';
+        });
+        function updateStrengths() {
+            const checkedStrengths = Array.from(document.querySelectorAll('input[name="strength"]:checked'))
+                .map(cb => cb.value);
+            const strengthsList = document.getElementById('previewStrengths');
+            if (checkedStrengths.length > 0) {
+                strengthsList.innerHTML = checkedStrengths.map(s => `<li>- ${s}</li>`).join('');
+            } else {
+                strengthsList.innerHTML = '<li>• Select strengths from form</li>';
+            }
+        }
+        function updateWeaknesses() {
+            const checkedWeaknesses = Array.from(document.querySelectorAll('input[name="weakness"]:checked'))
+                .map(cb => cb.value);
+            const weaknessesList = document.getElementById('previewWeaknesses');
+            if (checkedWeaknesses.length > 0) {
+                weaknessesList.innerHTML = checkedWeaknesses.map(w => `<li>- ${w}</li>`).join('');
+            } else {
+                weaknessesList.innerHTML = '<li>• Select weaknesses from form</li>';
+            }
+        }
+        document.querySelectorAll('input[name="strength"]').forEach(cb => {
+            cb.addEventListener('change', updateStrengths);
+        });
+        document.querySelectorAll('input[name="weakness"]').forEach(cb => {
+            cb.addEventListener('change', updateWeaknesses);
+        });
+        document.getElementById('scoutingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Scouting profile generated! Now you can download the landscape image.');
+        });
+        // Update real-time preview handlers in the JS:
+        document.getElementById('transfermarkt').addEventListener('input', function(e) {
+            document.getElementById('previewTransfermarkt').textContent = e.target.value || 'No URL';
+        });
+        document.getElementById('socialMedia').addEventListener('input', function(e) {
+            document.getElementById('previewSocialMedia').textContent = e.target.value || 'No URL';
+        });
+        function downloadProfileLandscape() {
+            const profile = document.getElementById('scouting-profile');
+            const playerName = document.getElementById('playerName').value || 'Player';
+            html2canvas(profile, {
+                scale: 2,
+                backgroundColor: '#b8f5d9',
+                useCORS: true,
+                width: profile.offsetWidth,
+                height: profile.offsetHeight,
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `${playerName.replace(/\s+/g, '_')}_Landscape_Scouting_Profile.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        }
+        document.querySelectorAll('.accordion-header').forEach(header => {
+  header.addEventListener('click', () => {
+    const content = header.nextElementSibling;
+    const expanded = content.classList.toggle('expanded');
+    // Toggle aria-expanded for accessibility (optional)
+    header.setAttribute('aria-expanded', expanded);
+  });
+});
+    </script>
+</body>
+</html>
